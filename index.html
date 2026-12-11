@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Robot Studio Design 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Robot Studio Design 3D</h1>
+  <p>Computer Graphics — Translation · Rotation · Scaling</p>
+
+  <div class="app">
+    <div id="stage">
+      <div class="ring"></div>
+      <svg id="robotSvg" viewBox="0 0 420 420">
+        <!-- تدرجات إضاءة 3D بسيطة -->
+        <defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#9fb8ca"/><stop offset="100%" stop-color="#455a6e"/>
+          </linearGradient>
+          <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffd599"/><stop offset="100%" stop-color="#a85219"/>
+          </linearGradient>
+          <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6ef7f0"/><stop offset="100%" stop-color="#08666b"/>
+          </linearGradient>
+        </defs>
+
+        <!-- الهوائي والرقبة -->
+        <path d="M210 51V32" stroke="url(#orange)" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="210" cy="27" r="8" fill="#52f4ed"/>
+        <rect x="194" y="104" width="32" height="24" rx="8" fill="url(#orange)"/>
+
+        <!-- الرأس -->
+        <g id="head">
+          <rect x="157" y="52" width="106" height="70" rx="22" fill="url(#metal)" stroke="#fff"/>
+          <rect x="170" y="75" width="80" height="28" rx="10" fill="#132236"/>
+          <circle cx="188" cy="89" r="7" fill="#52f4ed"/><circle cx="232" cy="89" r="7" fill="#52f4ed"/>
+          <path d="M198 111h24" stroke="#d87931" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- الجسم -->
+        <g id="torso">
+          <path d="M166 132Q166 123 179 123H241Q254 123 254 136L263 248Q264 260 250 260H170Q156 260 157 247Z" fill="url(#metal)" stroke="#fff"/>
+          <rect x="183" y="151" width="54" height="34" rx="8" fill="url(#teal)"/>
+          <circle cx="210" cy="168" r="8" fill="#fff"/>
+        </g>
+
+        <!-- الذراع الأيسر والكوع -->
+        <g id="leftArm">
+          <circle cx="157" cy="145" r="15" fill="url(#orange)"/>
+          <rect x="143" y="151" width="27" height="58" rx="12" fill="url(#metal)"/>
+          <g id="leftElbow">
+            <circle cx="156" cy="209" r="12" fill="url(#teal)"/>
+            <rect x="144" y="214" width="24" height="49" rx="11" fill="url(#metal)"/>
+          </g>
+        </g>
+
+        <!-- الذراع الأيمن والكوع -->
+        <g id="rightArm">
+          <circle cx="263" cy="145" r="15" fill="url(#orange)"/>
+          <rect x="250" y="151" width="27" height="58" rx="12" fill="url(#metal)"/>
+          <g id="rightElbow">
+            <circle cx="263" cy="209" r="12" fill="url(#teal)"/>
+            <rect x="251" y="214" width="24" height="49" rx="11" fill="url(#metal)"/>
+          </g>
+        </g>
+
+        <!-- الرجل اليسرى واليمنى -->
+        <g id="leftLeg">
+          <circle cx="187" cy="258" r="13" fill="url(#orange)"/>
+          <rect x="174" y="263" width="27" height="76" rx="12" fill="url(#metal)"/>
+          <rect x="171" y="330" width="34" height="22" rx="6" fill="url(#teal)"/>
+        </g>
+        <g id="rightLeg">
+          <circle cx="233" cy="258" r="13" fill="url(#orange)"/>
+          <rect x="219" y="263" width="27" height="76" rx="12" fill="url(#metal)"/>
+          <rect x="216" y="330" width="34" height="22" rx="6" fill="url(#teal)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- أزرار التحكم -->
+    <div class="panel">
+      <div class="group"><h3>HEAD</h3><button onclick="movePart('head',-10)">Left</button><button onclick="movePart('head',10)">Right</button></div>
+      <div class="group"><h3>ARMS</h3><button onclick="movePart('leftArm',-10)">L Up</button><button onclick="movePart('leftArm',10)">L Down</button><button onclick="movePart('rightArm',10)">R Up</button><button onclick="movePart('rightArm',-10)">R Down</button></div>
+      <div class="group"><h3>ELBOWS</h3><button onclick="movePart('leftElbow',-10)">L Bend</button><button onclick="movePart('leftElbow',10)">L Straight</button><button onclick="movePart('rightElbow',10)">R Bend</button><button onclick="movePart('rightElbow',-10)">R Straight</button></div>
+      <div class="group"><h3>LEGS</h3><button onclick="movePart('leftLeg',-10)">L Forward</button><button onclick="movePart('leftLeg',10)">L Back</button><button onclick="movePart('rightLeg',10)">R Forward</button><button onclick="movePart('rightLeg',-10)">R Back</button></div>
+      <div class="group"><h3>TRANSLATION</h3><button class="alt" onclick="posX-=15;update()">Left</button><button class="alt" onclick="posX+=15;update()">Right</button></div>
+      <div class="group"><h3>SCALING</h3><button class="alt" onclick="size*=1.1;update()">Scale +</button><button class="alt" onclick="size*=0.9;update()">Scale -</button></div>
+      <div class="group"><h3>ROTATION</h3><button class="alt" onclick="bodyAngle-=15;update()">Rotate L</button><button class="alt" onclick="bodyAngle+=15;update()">Rotate R</button></div>
+      <div class="group"><h3>WALK & RESET</h3><button onclick="walk()">Walk</button><button class="stop" onclick="stop()">Stop</button><button class="reset" onclick="reset()">Reset</button></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

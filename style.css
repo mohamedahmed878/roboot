@@ -1,0 +1,24 @@
+body { margin: 0; padding: 12px; background: #0b111e; color: #fff; font-family: Arial; text-align: center; }
+h1 { margin: 0 0 4px; font-size: 24px; color: #e6f7ff; }
+p  { margin: 0 0 12px; color: #8fa6c2; font-size: 13px; }
+.app { max-width: 800px; margin: auto; background: #141f33; border-radius: 14px; padding: 12px; }
+
+/* مسرح العرض 3D والدائرة الافتراضية */
+#stage {
+  height: 390px; background: radial-gradient(circle, #1c354d, #09101d);
+  border-radius: 10px; position: relative; display: flex;
+  justify-content: center; align-items: center; overflow: hidden; margin-bottom: 12px;
+}
+.ring {
+  position: absolute; bottom: 32px; width: 260px; height: 65px; border-radius: 50%;
+  border: 4px solid #4cf2ea; background: #38d8d022; box-shadow: 0 0 20px #38d8d0aa;
+}
+svg { height: 88%; z-index: 2; transition: 0.15s; filter: drop-shadow(0 14px 10px #000a); }
+
+/* لوحة الأزرار */
+.panel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.group { background: #1b2940; padding: 8px; border-radius: 8px; }
+h3 { margin: 0 0 6px; font-size: 12px; color: #63e6e2; }
+button { margin: 2px; padding: 6px 8px; border: 0; border-radius: 5px; background: #247d82; color: #fff; cursor: pointer; font-weight: bold; }
+button:hover { opacity: 0.85; }
+.alt { background: #3f5575; } .stop { background: #bd5651; } .reset { background: #ad7938; }
